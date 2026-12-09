@@ -1,0 +1,24 @@
+# Environments
+venv/
+__pycache__/
+*.py[cod]
+
+# Version control
+.git/
+.gitignore
+
+# Jupyter runtime & local state
+.ipynb_checkpoints/
+.jupyter/
+.jupyter_ystore.db
+
+# Local secrets & agent configs
+.env
+.agents/
+.mcp.json
+opencode.json
+opencode.jsonc
+.opencode/
+
+# OS files
+.DS_Store

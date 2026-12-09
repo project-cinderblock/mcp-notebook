@@ -1,0 +1,9 @@
+jupyterlab>=4.0
+jupyter-collaboration
+jupyter-mcp-server
+jupyter-mcp-tools
+ipykernel
+anywidget
+numpy
+matplotlib
+sympy
