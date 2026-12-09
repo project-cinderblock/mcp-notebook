@@ -1,0 +1,22 @@
+services:
+  jupyter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${JUPYTER_PORT:-3013}:3013"
+    environment:
+      JUPYTER_TOKEN: ${JUPYTER_TOKEN:-MY_TOKEN}
+    volumes:
+      - .:/app
+      - jupyter_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS \"http://localhost:3013/api/status?token=$${JUPYTER_TOKEN:-MY_TOKEN}\" > /dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+volumes:
+  jupyter_data:

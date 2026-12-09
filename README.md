@@ -16,7 +16,7 @@
   <b>Bridging exact analytical mathematics, real-time reactive simulations, and autonomous AI research agents into a seamless educational and research environment.</b>
 </p>
 
-[**Interactive Notebooks**](#-featured-interactive-notebooks) • [**Architecture & Innovations**](#-core-engineering-innovations) • [**Widget Suite**](#-interactive-widget-suite) • [**Quickstart**](#-quickstart--local-setup) • [**MCP Configuration**](#-llm-agent--mcp-configuration) • [**Technical Skills**](#-technical-competencies-demonstrated)
+[**Interactive Notebooks**](#-featured-interactive-notebooks) • [**Architecture & Innovations**](#-core-engineering-innovations) • [**Widget Suite**](#-interactive-widget-suite) • [**Quickstart**](#-quickstart--local-setup) • [**Docker**](docs/DOCKER.md) • [**MCP Configuration**](#-llm-agent--mcp-configuration) • [**Technical Skills**](#-technical-competencies-demonstrated)
 
 </div>
 
@@ -187,12 +187,25 @@ display(galaxy)
 
 ## 🚀 Quickstart & Local Setup
 
-### 1. Prerequisites
+### Option 1: Docker Compose (Recommended)
+Run the entire laboratory in a persistent container (auto-starts on boot with `restart: unless-stopped`, bind-mounts notebooks and `widgets/` for live editing, and pre-trusts notebooks):
+
+```bash
+docker compose up -d --build
+docker compose logs -f jupyter
+```
+Open [http://localhost:3013/lab?token=MY_TOKEN](http://localhost:3013/lab?token=MY_TOKEN) in your browser. See **[`docs/DOCKER.md`](docs/DOCKER.md)** for `.env` configuration, Tailscale access, persistence details, and containerized MCP client setup.
+
+---
+
+### Option 2: Local Virtual Environment
+
+#### 1. Prerequisites
 - **Python 3.10+** (tested on 3.10, 3.12, and 3.15)
 - Modern web browser (Chrome, Safari, Firefox, Edge)
 - Git
 
-### 2. Installation
+#### 2. Installation
 ```bash
 # Clone repository
 git clone https://github.com/leouofa/mcp-notebook.git
@@ -202,18 +215,15 @@ cd mcp-notebook
 python3 -m venv venv
 source venv/bin/activate
 
-# Install core JupyterLab, collaboration runtime, and MCP tools
-pip install jupyterlab jupyter-mcp-server jupyter-collaboration jupyter-mcp-tools ipykernel
-
-# Install scientific dependencies and Anywidget
-pip install numpy matplotlib sympy anywidget
+# Install all dependencies
+pip install -r requirements.txt
 ```
 
-### 3. Launch the Laboratory
+#### 3. Launch the Laboratory
 ```bash
-jupyter lab --port 8888 --IdentityProvider.token MY_TOKEN
+jupyter lab --port 3013 --IdentityProvider.token MY_TOKEN
 ```
-Open [http://localhost:8888/lab?token=MY_TOKEN](http://localhost:8888/lab?token=MY_TOKEN) in your browser.
+Open [http://localhost:3013/lab?token=MY_TOKEN](http://localhost:3013/lab?token=MY_TOKEN) in your browser.
 
 > [!TIP]
 > **Notebook Trust**: To ensure interactive D3 modules and scripts execute seamlessly on initial load, sign the notebooks:
@@ -225,7 +235,7 @@ Open [http://localhost:8888/lab?token=MY_TOKEN](http://localhost:8888/lab?token=
 
 ## 🤖 LLM Agent & MCP Configuration
 
-Connect your favorite AI coding agent (Claude Code, Cursor, OpenCode, Antigravity) to drive and inspect notebooks in real time.
+Connect your favorite AI coding agent (Claude Code, Cursor, OpenCode, Antigravity) to drive and inspect notebooks in real time. *(If running via Docker Compose without a local `venv`, see [`docs/DOCKER.md`](docs/DOCKER.md#connecting-mcp-clients) for `docker compose exec` configurations.)*
 
 ### Option A: Standard MCP Clients (`.mcp.json`)
 *Compatible with Claude Code, Cursor, Antigravity, and Claude Desktop.*
@@ -239,7 +249,7 @@ cat <<EOF > .mcp.json
       "command": "$(pwd)/venv/bin/jupyter-mcp-server",
       "args": ["start"],
       "env": {
-        "JUPYTER_URL": "http://localhost:8888",
+        "JUPYTER_URL": "http://localhost:3013",
         "JUPYTER_TOKEN": "MY_TOKEN",
         "ALLOW_IMG_OUTPUT": "true"
       }
@@ -263,7 +273,7 @@ Create `opencode.json` in your repository root:
           "start"
         ],
         "environment": {
-          "JUPYTER_URL": "http://localhost:8888",
+          "JUPYTER_URL": "http://localhost:3013",
           "JUPYTER_TOKEN": "MY_TOKEN",
           "ALLOW_IMG_OUTPUT": "true"
         }
